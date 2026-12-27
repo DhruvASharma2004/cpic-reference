@@ -1,0 +1,9 @@
+[{"genesymbol":"DPYD","drugid":"RxNorm:194000","guidelineid":100419,"cpiclevel":"A","usedforrecommendation":true,"removed":false}, 
+ {"genesymbol":"TPMT","drugid":"RxNorm:1256","guidelineid":100428,"cpiclevel":"A","usedforrecommendation":true,"removed":false}, 
+ {"genesymbol":"DPYD","drugid":"RxNorm:4492","guidelineid":100419,"cpiclevel":"A","usedforrecommendation":true,"removed":false}, 
+ {"genesymbol":"TPMT","drugid":"RxNorm:103","guidelineid":100428,"cpiclevel":"A","usedforrecommendation":true,"removed":false}, 
+ {"genesymbol":"DPYD","drugid":"RxNorm:4582","guidelineid":100419,"cpiclevel":"C","usedforrecommendation":false,"removed":false}, 
+ {"genesymbol":"NUDT15","drugid":"RxNorm:1256","guidelineid":100428,"cpiclevel":"A","usedforrecommendation":true,"removed":false}, 
+ {"genesymbol":"NUDT15","drugid":"RxNorm:103","guidelineid":100428,"cpiclevel":"A","usedforrecommendation":true,"removed":false}, 
+ {"genesymbol":"TPMT","drugid":"RxNorm:10485","guidelineid":100428,"cpiclevel":"A","usedforrecommendation":true,"removed":false}, 
+ {"genesymbol":"NUDT15","drugid":"RxNorm:10485","guidelineid":100428,"cpiclevel":"A","usedforrecommendation":true,"removed":false}]

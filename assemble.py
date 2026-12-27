@@ -44,7 +44,9 @@ def main():
         fh.write(html)
 
     print(f"inline scripts : {len(scripts)}")
-    print(f"alleles        : {len(bundle['alleles'])}")
+    print(f"guidelines     : {len(bundle['guidelines'])}")
+    print(f"genes          : {', '.join(sorted(bundle['genes']))}")
+    print(f"alleles        : {sum(len(g['alleles']) for g in bundle['genes'].values())}")
     print(f"size           : {os.path.getsize(out):,} bytes")
     # Anything that could reach the network must not be here.
     for bad in ("fetch(", "XMLHttpRequest", "<img", "src=", "@import", "fonts.googleapis",

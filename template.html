@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src __SCRIPT_HASHES__; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
-<title>DPYD Fluoropyrimidine Reference</title>
+<title>CPIC Pharmacogenomic Prescribing Reference</title>
 <style>
 :root{
   /* ink3 is 4.85:1 on --bg and 5.02:1 on --card; anything lighter fails WCAG AA */
   --ink:#16181d; --ink2:#4a4f5a; --ink3:#696F80; --line:#e3e5ea; --line2:#eef0f3;
   --bg:#fbfbfc; --card:#fff; --accent:#1f5f8b;
   --no:#a8301f; --no-bg:#fdf1ef; --dec:#9a6212; --dec-bg:#fdf6e9;
-  --norm:#1f6b4a; --norm-bg:#eef7f1;
+  --norm:#1f6b4a; --norm-bg:#eef7f1; --unk:#4a4f5a; --unk-bg:#f1f2f5;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -25,29 +25,39 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
 h1{font-size:25px;line-height:1.2;margin:0 0 6px;letter-spacing:-.015em}
 h2{font-size:15px;margin:0 0 12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);font-weight:650}
-h3{font-size:16px;margin:0 0 4px}
 p{margin:0 0 12px}
 a{color:var(--accent)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--line2);
   padding:1px 5px;border-radius:4px}
 
-header{border-bottom:1px solid var(--line);background:var(--card);padding:26px 0 22px;margin-bottom:28px}
-header .sub{color:var(--ink2);margin:0;font-size:15px;max-width:60ch}
-.gene{font-weight:700}
+header{border-bottom:1px solid var(--line);background:var(--card);padding:26px 0 22px;margin-bottom:26px}
+header .sub{color:var(--ink2);margin:0;font-size:15px;max-width:62ch}
 
 .band{background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);
-  border-radius:6px;padding:13px 15px;margin:0 0 26px;font-size:14px;color:var(--ink2)}
+  border-radius:6px;padding:13px 15px;margin:0 0 24px;font-size:14px;color:var(--ink2)}
 .band strong{color:var(--ink)}
 
-section{margin:0 0 30px}
+section{margin:0 0 28px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
 
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.tabs button{font:inherit;font-size:14.5px;font-weight:600;padding:9px 15px;border-radius:8px;
+  border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;text-align:left}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tabs .g{display:block;font-weight:500;font-size:12.5px;opacity:.85}
+
+.gene{border:1px solid var(--line);border-radius:9px;padding:15px;margin:0 0 12px;background:#fff}
+.gene:last-of-type{margin-bottom:0}
+.gene .gh{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin:0 0 12px}
+.gene .gn{font-size:17px;font-weight:700;letter-spacing:.01em}
+.gene .gm{font-size:12.5px;color:var(--ink3)}
 .pickers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:620px){.pickers{grid-template-columns:1fr}}
 .pick label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin:0 0 5px}
 .pick input{width:100%;padding:10px 12px;font:15px/1.4 inherit;border:1px solid #c9ccd4;
   border-radius:7px;background:#fff;color:var(--ink)}
+.pick input:disabled{background:var(--line2);color:var(--ink3)}
 .pick input::placeholder{color:#9aa0ad}
 .hits{list-style:none;margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:7px;
   background:#fff;max-height:210px;overflow:auto}
@@ -61,17 +71,21 @@ section{margin:0 0 30px}
 .hits .m{font-size:12.5px;color:var(--ink3)}
 .chosen{margin:7px 0 0;font-size:13.5px;color:var(--ink2)}
 .chosen b{color:var(--ink)}
+.nt{margin:12px 0 0;font-size:13.5px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+.nt input{width:16px;height:16px;accent-color:var(--accent)}
 
 .fn{display:inline-block;font-size:12px;font-weight:650;padding:2px 8px;border-radius:999px;
   letter-spacing:.02em;white-space:nowrap}
 .fn.no{color:var(--no);background:var(--no-bg)}
 .fn.dec{color:var(--dec);background:var(--dec-bg)}
 .fn.norm{color:var(--norm);background:var(--norm-bg)}
+.fn.unk{color:var(--unk);background:var(--unk-bg)}
 
-.score{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;margin:0 0 4px}
-.score .v{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
-.score .ph{font-size:19px;font-weight:650}
-.sum{font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink2);margin:0}
+.res{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 6px}
+.res .one .v{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.res .one .k{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);
+  font-weight:650;display:block}
+.sum{font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink2);margin:6px 0 0}
 
 .rec{border:1px solid var(--line);border-radius:9px;padding:15px 16px;margin:0 0 12px;background:#fff}
 .rec:last-child{margin-bottom:0}
@@ -86,10 +100,9 @@ section{margin:0 0 30px}
 .rec dl{margin:0;font-size:14px}
 .rec dt{font-weight:650;color:var(--ink2);margin:10px 0 2px;font-size:12.5px;
   letter-spacing:.04em;text-transform:uppercase}
-.rec dd{margin:0;color:var(--ink2)}
+.rec dd{margin:0 0 4px;color:var(--ink2)}
 
 details{border:1px solid var(--line);border-radius:9px;background:#fff;margin:0 0 12px}
-details[open]{background:#fff}
 summary{cursor:pointer;padding:13px 16px;font-weight:600;font-size:15px;list-style:none;
   display:flex;justify-content:space-between;align-items:center;gap:10px}
 summary::-webkit-details-marker{display:none}
@@ -97,10 +110,10 @@ summary::after{content:"+";font-weight:400;font-size:19px;color:var(--ink3);line
 details[open] summary::after{content:"\2212"}
 .inner{padding:0 16px 16px;border-top:1px solid var(--line2);margin-top:-1px;padding-top:14px}
 
-/* Five-column tables cannot shrink to a phone without becoming unreadable, so
-   they scroll inside their own box rather than widening the page. Focusable
-   and labelled, so a keyboard can reach the scroll. */
-.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+/* Wide tables cannot shrink to a phone without becoming unreadable, so they
+   scroll inside their own box rather than widening the page. Focusable and
+   labelled, so a keyboard can reach the scroll. */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:0 0 4px}
 .tscroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
 caption{text-align:left;font-size:13px;color:var(--ink3);padding:0 0 7px}
@@ -114,16 +127,14 @@ tr:last-child td{border-bottom:0}
 .ev ul{margin:7px 0 0;padding-left:19px}
 
 .note{font-size:13.5px;color:var(--ink3)}
-footer{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;font-size:13.5px;color:var(--ink2)}
+footer{border-top:1px solid var(--line);margin-top:32px;padding-top:20px;font-size:13.5px;color:var(--ink2)}
 footer h2{margin-bottom:9px}
 footer ul{margin:0 0 12px;padding-left:19px}
 footer li{margin:0 0 5px}
-.vis-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Narrow phones: the title fitted its 320px column with only 13px to spare on
-   one machine's fonts and overflowed on another's. Give it real room rather
-   than a margin that the next font change eats. Last in the sheet so nothing
-   later overrides it. */
+/* Narrow phones: the title fitted its column with only 13px to spare on one
+   machine's fonts and overflowed on another's. Give it real room rather than
+   a margin the next font change eats. Last in the sheet so nothing overrides. */
 @media(max-width:420px){
   .wrap{padding:0 16px}
   h1{font-size:19px}
@@ -131,6 +142,7 @@ footer li{margin:0 0 5px}
   header .sub{font-size:14px}
   .band{font-size:13.5px;padding:11px 13px}
   th,td{padding-right:8px}
+  .tabs button{width:100%}
 }
 </style>
 </head>
@@ -138,43 +150,24 @@ footer li{margin:0 0 5px}
 
 <header>
   <div class="wrap">
-    <h1><span class="gene">DPYD</span> &amp; fluoropyrimidines</h1>
-    <p class="sub">Look up the published CPIC prescribing guideline for a DPYD genotype, with the
-    evidence behind it and a link to the source.</p>
+    <h1>CPIC prescribing reference</h1>
+    <p class="sub">Pharmacogenomics: look up the published CPIC guideline for a patient's
+    genotype, with the evidence behind it and a link to the source.</p>
   </div>
 </header>
 
 <div class="wrap">
 
-  <p class="band"><strong>This is a reference tool, not a dosing calculator.</strong> It reports what
-  the CPIC guideline says for a genotype and shows how that was derived, so a clinician can check the
-  basis and decide. It does not compute a dose for a patient, and it is not a medical device.
-  Everything runs in this page &mdash; no genotype or patient information is sent anywhere.</p>
+  <p class="band"><strong>This is a reference tool, not a dosing calculator.</strong> It reports
+  what the CPIC guideline says for a genotype and shows how that was derived, so a clinician can
+  check the basis and decide. It does not compute a dose for a patient, and it is not a medical
+  device. Everything runs in this page &mdash; no genotype or patient information is sent
+  anywhere.</p>
 
   <section>
-    <h2>Genotype</h2>
-    <div class="card">
-      <div class="pickers">
-        <div class="pick">
-          <label for="a1">Allele 1</label>
-          <input id="a1" type="text" autocomplete="off" spellcheck="false"
-                 placeholder="c.1905+1G&gt;A, rs3918290, *2A&hellip;"
-                 aria-describedby="a1h" role="combobox" aria-expanded="false" aria-controls="h1">
-          <ul class="hits" id="h1" role="listbox" aria-label="Matches for allele 1"></ul>
-          <p class="chosen" id="a1h"></p>
-        </div>
-        <div class="pick">
-          <label for="a2">Allele 2</label>
-          <input id="a2" type="text" autocomplete="off" spellcheck="false"
-                 placeholder="Reference, c.2846A&gt;T, HapB3&hellip;"
-                 aria-describedby="a2h" role="combobox" aria-expanded="false" aria-controls="h2">
-          <ul class="hits" id="h2" role="listbox" aria-label="Matches for allele 2"></ul>
-          <p class="chosen" id="a2h"></p>
-        </div>
-      </div>
-      <p class="note" style="margin:14px 0 0">Search by HGVS name, rsID, protein change or the
-      traditional star name. A result only appears once both alleles are chosen.</p>
-    </div>
+    <h2>Guideline</h2>
+    <div class="tabs" id="tabs" role="tablist" aria-label="CPIC guideline"></div>
+    <div class="card" id="genotype"></div>
   </section>
 
   <div id="out" aria-live="polite"></div>
@@ -191,7 +184,12 @@ footer li{margin:0 0 5px}
 /* global DATA */
 (function(){
   "use strict";
-  var D = DATA, A = D.alleles;
+  var D = DATA;
+  var NO_RESULT = "No Result";
+  /* CPIC's grades for how well an allele's function assignment is supported,
+     strongest first. Anything below Strong raises a caveat above the
+     recommendation. */
+  var GRADES = ["Definitive", "Strong", "Moderate", "Limited", "Inadequate", "No evidence"];
 
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
@@ -199,73 +197,176 @@ footer li{margin:0 0 5px}
     });
   }
   function fnClass(f){
-    return f === "No function" ? "no" : f === "Decreased function" ? "dec" : "norm";
+    if (f === "No function") return "no";
+    if (f === "Decreased function") return "dec";
+    if (f === "Normal function") return "norm";
+    return "unk";
   }
   function norm(s){ return String(s).toLowerCase().replace(/\s+/g, ""); }
+  function weakEvidence(a){
+    if (!a || a.reference) return false;
+    var i = GRADES.indexOf(a.strength);
+    return i === -1 || i > GRADES.indexOf("Strong");
+  }
 
-  /* Search haystack: every identifier CPIC gives for the allele. */
-  A.forEach(function(a){
-    var bits = [a.name, a.hgvs, a.alias, a.function];
-    a.variants.forEach(function(v){ bits.push(v.hgvs, v.rsid, v.protein, v.genomic); });
-    a.hay = norm(bits.filter(Boolean).join(" "));
-    a.ids = a.variants.map(function(v){ return v.rsid; }).filter(Boolean).join(", ");
+  /* Searchable text and a reverse diplotype map, built once per gene. */
+  Object.keys(D.genes).forEach(function(sym){
+    var g = D.genes[sym];
+    g.byName = {};
+    g.alleles.forEach(function(a){
+      var bits = [a.name, a.hgvs, a.alias, a.function];
+      a.variants.forEach(function(v){ bits.push(v.hgvs, v.rsid, v.protein, v.genomic); });
+      a.hay = norm(bits.filter(Boolean).join(" "));
+      a.ids = a.variants.map(function(v){ return v.rsid; }).filter(Boolean).join(", ");
+      g.byName[a.name] = a;
+    });
+    if (g.diplotypes){
+      g.dipLookup = {};
+      Object.keys(g.diplotypes).forEach(function(phen){
+        g.diplotypes[phen].forEach(function(d){ g.dipLookup[d] = phen; });
+      });
+    }
   });
 
-  var picked = [null, null];
+  var gids = Object.keys(D.guidelines).sort(function(a, b){
+    return D.guidelines[a].name.localeCompare(D.guidelines[b].name);
+  });
+  var state = { gid: gids[0], picks: {}, untested: {} };
 
-  function search(q){
-    var n = norm(q);
-    if (!n) return [];
-    var starts = [], has = [];
-    A.forEach(function(a){
-      var i = a.hay.indexOf(n);
-      if (i === 0) starts.push(a); else if (i > 0) has.push(a);
+  /* ---- guideline tabs ------------------------------------------------ */
+  (function(){
+    var el = document.getElementById("tabs");
+    el.innerHTML = gids.map(function(gid){
+      var g = D.guidelines[gid];
+      /* The guideline names already read as "GENES and Drugs"; show the drugs
+         prominently and the genes beneath. */
+      var drugs = g.drugs.map(function(d){ return d.charAt(0).toUpperCase() + d.slice(1); });
+      return '<button type="button" role="tab" data-gid="' + esc(gid) + '" ' +
+        'aria-selected="' + (gid === state.gid) + '">' + esc(drugs.join(", ")) +
+        '<span class="g">' + esc(g.genes.join(" + ")) + "</span></button>";
+    }).join("");
+    Array.prototype.forEach.call(el.querySelectorAll("button"), function(b){
+      b.addEventListener("click", function(){
+        if (state.gid === b.dataset.gid) return;
+        state.gid = b.dataset.gid;
+        state.picks = {}; state.untested = {};
+        Array.prototype.forEach.call(el.querySelectorAll("button"), function(x){
+          x.setAttribute("aria-selected", String(x.dataset.gid === state.gid));
+        });
+        buildGenotype();
+        render();
+      });
     });
-    return starts.concat(has).slice(0, 40);
+  }());
+
+  /* ---- genotype inputs ----------------------------------------------- */
+  function buildGenotype(){
+    var box = document.getElementById("genotype");
+    var gl = D.guidelines[state.gid];
+    box.innerHTML = gl.genes.map(function(sym, gi){
+      var g = D.genes[sym];
+      var method = g.lookup === "ACTIVITY_SCORE"
+        ? "activity score from the two alleles"
+        : "phenotype from the diplotype";
+      var h = '<div class="gene"><div class="gh"><span class="gn">' + esc(sym) +
+        '</span><span class="gm">' + esc(g.alleles.length) + " alleles \u00b7 " +
+        esc(method) + "</span></div>";
+      h += '<div class="pickers">';
+      [0, 1].forEach(function(i){
+        var id = "g" + gi + "a" + i;
+        h += '<div class="pick"><label for="' + id + '">Allele ' + (i + 1) + "</label>" +
+          '<input id="' + id + '" type="text" autocomplete="off" spellcheck="false" ' +
+          'placeholder="name, rsID or protein change" aria-describedby="' + id + 'h" ' +
+          'role="combobox" aria-expanded="false" aria-controls="' + id + 'h2">' +
+          '<ul class="hits" id="' + id + 'h2" role="listbox" aria-label="Matches for ' +
+          esc(sym) + " allele " + (i + 1) + '"></ul>' +
+          '<p class="chosen" id="' + id + 'h"></p></div>';
+      });
+      h += "</div>";
+      if (gl.genes.length > 1){
+        h += '<p class="nt"><input type="checkbox" id="nt' + gi + '" data-gene="' + esc(sym) +
+          '"><label for="nt' + gi + '" style="font-weight:400;margin:0">' + esc(sym) +
+          " was not tested</label></p>";
+      }
+      return h + "</div>";
+    }).join("");
+
+    gl.genes.forEach(function(sym, gi){
+      [0, 1].forEach(function(i){ wire(sym, gi, i); });
+      var nt = document.getElementById("nt" + gi);
+      if (nt){
+        nt.addEventListener("change", function(){
+          state.untested[sym] = nt.checked;
+          [0, 1].forEach(function(i){
+            var inp = document.getElementById("g" + gi + "a" + i);
+            inp.disabled = nt.checked;
+            if (nt.checked){
+              inp.value = "";
+              document.getElementById("g" + gi + "a" + i + "h").textContent = "";
+            }
+          });
+          if (nt.checked) state.picks[sym] = [null, null];
+          render();
+        });
+      }
+    });
   }
 
-  function meta(a){
-    var m = [a.function];
-    if (a.ids) m.push(a.ids);
-    if (a.alias && a.alias !== a.name) m.push(a.alias);
-    return m.join(" \u00b7 ");
-  }
-
-  function wire(idx){
-    var input = document.getElementById("a" + (idx + 1));
-    var list  = document.getElementById("h" + (idx + 1));
-    var note  = document.getElementById("a" + (idx + 1) + "h");
+  function wire(sym, gi, idx){
+    var g = D.genes[sym];
+    var id = "g" + gi + "a" + idx;
+    var input = document.getElementById(id);
+    var list  = document.getElementById(id + "h2");
+    var note  = document.getElementById(id + "h");
     var blurTimer = null;
 
     function close(){ list.innerHTML = ""; input.setAttribute("aria-expanded", "false"); }
-
-    /* A pending close from a previous blur must never wipe a list the user has
-       just reopened by typing. */
+    /* A pending close from a previous blur must never wipe a list the user
+       has just reopened by typing. */
     function cancelPendingClose(){
       if (blurTimer !== null){ clearTimeout(blurTimer); blurTimer = null; }
     }
 
+    function set(a){
+      state.picks[sym] = state.picks[sym] || [null, null];
+      state.picks[sym][idx] = a;
+    }
+
     function choose(a){
       cancelPendingClose();
-      picked[idx] = a;
+      set(a);
       input.value = a.name;
-      note.innerHTML = "<b>" + esc(a.function) + "</b> \u00b7 activity value " +
-        esc(a.activity) + (a.ids ? " \u00b7 " + esc(a.ids) : "");
+      note.innerHTML = "<b>" + esc(a.function) + "</b>" +
+        (a.activity !== null && a.activity !== undefined
+          ? " \u00b7 activity value " + esc(a.activity) : "") +
+        (a.ids ? " \u00b7 " + esc(a.ids) : "");
       close();
       render();
     }
 
     input.addEventListener("input", function(){
       cancelPendingClose();
-      picked[idx] = null;
+      set(null);
       note.textContent = "";
       render();
-      var hits = search(input.value);
+      var n = norm(input.value);
+      if (!n){ close(); return; }
+      /* An exact name must win: typing *1 should offer *1, not *10. */
+      var exact = [], starts = [], has = [];
+      g.alleles.forEach(function(a){
+        if (norm(a.name) === n || (a.alias && norm(a.alias) === n)) { exact.push(a); return; }
+        var i = a.hay.indexOf(n);
+        if (i === 0) starts.push(a); else if (i > 0) has.push(a);
+      });
+      var hits = exact.concat(starts, has).slice(0, 40);
       if (!hits.length){ close(); return; }
       list.innerHTML = hits.map(function(a, i){
+        var m = [a.function];
+        if (a.ids) m.push(a.ids);
+        if (a.alias && a.alias !== a.name) m.push(a.alias);
         return '<li role="option" aria-selected="false"><button type="button" data-i="' + i +
           '"><span class="n">' + esc(a.name) + '</span><br><span class="m">' +
-          esc(meta(a)) + "</span></button></li>";
+          esc(m.join(" \u00b7 ")) + "</span></button></li>";
       }).join("");
       input.setAttribute("aria-expanded", "true");
       Array.prototype.forEach.call(list.querySelectorAll("button"), function(b){
@@ -280,7 +381,6 @@ footer li{margin:0 0 5px}
         if (first){ e.preventDefault(); first.click(); }
       }
     });
-
     /* Delayed so a click on an option lands before the list disappears. */
     input.addEventListener("blur", function(){
       cancelPendingClose();
@@ -289,173 +389,285 @@ footer li{margin:0 0 5px}
     input.addEventListener("focus", cancelPendingClose);
   }
 
-  wire(0); wire(1);
+  /* ---- resolution ------------------------------------------------------ */
+  function resolveGene(sym){
+    if (state.untested[sym]) return { value: NO_RESULT, untested: true };
+    var picked = state.picks[sym] || [];
+    var a = picked[0], b = picked[1];
+    if (!a || !b) return null;
+    var g = D.genes[sym];
+    if (g.lookup === "ACTIVITY_SCORE"){
+      var score = (parseFloat(a.activity) + parseFloat(b.activity)).toFixed(1);
+      var r = g.results[score];
+      return { value: score, score: score, alleles: [a, b],
+               phenotype: r ? r.phenotype : null, result: r };
+    }
+    /* CPIC lists each diplotype once in its own order, so try both. */
+    var phen = g.dipLookup[a.name + "/" + b.name];
+    if (phen === undefined) phen = g.dipLookup[b.name + "/" + a.name];
+    return { value: phen === undefined ? null : phen, diplotype: a.name + "/" + b.name,
+             alleles: [a, b], phenotype: phen === undefined ? null : phen,
+             result: phen === undefined ? null : g.results[phen] };
+  }
 
-  function alleleRow(a, n){
-    return "<tr><th scope=\"row\">Allele " + n + "</th><td><code>" + esc(a.name) + "</code></td>" +
-      "<td><span class=\"fn " + fnClass(a.function) + "\">" + esc(a.function) + "</span></td>" +
-      "<td>" + esc(a.activity) + "</td>" +
-      "<td>" + esc(a.strength || "not graded") + "</td></tr>";
+  function findRecommendation(key){
+    var list = D.recommendations[state.gid] || [];
+    for (var i = 0; i < list.length; i++){
+      var e = list[i], ok = true;
+      for (var k in key){ if (e.key[k] !== key[k]) { ok = false; break; } }
+      if (ok && Object.keys(e.key).length === Object.keys(key).length) return e;
+    }
+    return null;
+  }
+
+  /* ---- rendering -------------------------------------------------------- */
+  function alleleRows(sym, res){
+    var g = D.genes[sym], h = "";
+    res.alleles.forEach(function(a, i){
+      h += "<tr><th scope=\"row\">Allele " + (i + 1) + "</th><td><code>" + esc(a.name) +
+        "</code></td><td><span class=\"fn " + fnClass(a.function) + "\">" + esc(a.function) +
+        "</span></td>" +
+        (g.lookup === "ACTIVITY_SCORE" ? "<td>" + esc(a.activity) + "</td>" : "") +
+        "<td>" + esc(a.strength || "not graded") + "</td></tr>";
+    });
+    return h;
   }
 
   function render(){
     var out = document.getElementById("out");
-    var a = picked[0], b = picked[1];
-    if (!a || !b){ out.innerHTML = ""; return; }
+    var gl = D.guidelines[state.gid];
+    var resolved = {}, key = {}, ready = true;
 
-    var score = (parseFloat(a.activity) + parseFloat(b.activity)).toFixed(1);
-    var ph = D.phenotypes[score];
-    var recs = D.recommendations[score] || {};
+    gl.genes.forEach(function(sym){
+      var r = resolveGene(sym);
+      resolved[sym] = r;
+      if (!r || r.value === null) ready = false; else key[sym] = r.value;
+    });
+    if (!ready){ out.innerHTML = ""; return; }
+
+    var allUntested = gl.genes.every(function(s){ return resolved[s].untested; });
     var h = "";
 
-    h += '<section><h2>Result</h2><div class="card">';
-    h += '<div class="score"><span class="v">' + esc(score) + '</span>' +
-         '<span class="ph">' + esc(ph ? ph.phenotype : "no CPIC phenotype for this score") +
-         '</span></div>';
-    h += '<p class="sum">' + esc(a.activity) + " + " + esc(b.activity) + " = " + esc(score) +
-         "  \u2192  activity score</p>";
-    if (ph && ph.priority){
-      h += '<p class="note" style="margin:8px 0 0">EHR priority as assigned by CPIC: <b>' +
-           esc(ph.priority) + "</b></p>";
+    h += '<section><h2>Result</h2><div class="card"><div class="res">';
+    gl.genes.forEach(function(sym){
+      var r = resolved[sym];
+      h += '<div class="one"><span class="k">' + esc(sym) + '</span><span class="v">' +
+        esc(r.untested ? "not tested" : (r.phenotype || r.value)) + "</span></div>";
+      if (r.score !== undefined && !r.untested){
+        h += '<div class="one"><span class="k">' + esc(sym) +
+          ' activity score</span><span class="v">' + esc(r.score) + "</span></div>";
+      }
+    });
+    h += "</div>";
+    gl.genes.forEach(function(sym){
+      var r = resolved[sym];
+      if (r.untested) return;
+      if (r.score !== undefined){
+        h += '<p class="sum">' + esc(sym) + ": " + esc(r.alleles[0].activity) + " + " +
+          esc(r.alleles[1].activity) + " = " + esc(r.score) + "  \u2192  " +
+          esc(r.phenotype || "") + "</p>";
+      } else {
+        h += '<p class="sum">' + esc(sym) + ": " + esc(r.diplotype) + "  \u2192  " +
+          esc(r.phenotype) + "</p>";
+      }
+    });
+    var prio = [];
+    gl.genes.forEach(function(s){
+      var r = resolved[s].result;
+      if (r && r.priority){
+        prio.push((gl.genes.length > 1 ? esc(s) + " " : "") + "<b>" + esc(r.priority) + "</b>");
+      }
+    });
+    if (prio.length){
+      h += '<p class="note" style="margin:8px 0 0">EHR priority as assigned by CPIC: ' +
+        prio.join(" \u00b7 ") + "</p>";
     }
     h += "</div></section>";
 
+    if (allUntested){
+      h += '<section><div class="ev"><strong>Nothing to look up.</strong> With no gene tested ' +
+        "there is no genotype to base a recommendation on.</div></section>";
+      out.innerHTML = h;
+      return;
+    }
+
     /* Evidence caveats come before the recommendation, not after it. */
-    var weak = [a, b].filter(function(x){
-      return x.name !== "Reference" && x.strength && x.strength !== "Strong";
+    var weak = [];
+    gl.genes.forEach(function(sym){
+      var r = resolved[sym];
+      if (r.untested) return;
+      r.alleles.forEach(function(a){ if (weakEvidence(a)) weak.push([sym, a]); });
     });
-    if (weak.length){
-      h += '<div class="ev"><strong>Check the evidence behind this genotype.</strong> CPIC grades how ' +
-           "much evidence supports each allele's function assignment. Here:<ul>";
-      weak.forEach(function(x){
-        h += "<li><code>" + esc(x.name) + "</code> \u2014 <b>" + esc(x.strength) +
-             "</b> evidence for &ldquo;" + esc(x.function) + "&rdquo;</li>";
+    var untested = gl.genes.filter(function(s){ return resolved[s].untested; });
+    if (weak.length || untested.length){
+      h += '<div class="ev"><strong>Check what this rests on.</strong><ul>';
+      untested.forEach(function(sym){
+        h += "<li><b>" + esc(sym) + " was not tested</b>, so the recommendation below " +
+          "assumes nothing about it</li>";
+      });
+      weak.forEach(function(p){
+        h += "<li><code>" + esc(p[1].name) + "</code> (" + esc(p[0]) + ") \u2014 <b>" +
+          esc(p[1].strength || "not graded") + "</b> evidence for &ldquo;" +
+          esc(p[1].function) + "&rdquo;</li>";
       });
       h += "</ul></div>";
     }
 
-    /* CPIC currently gives the same text for every fluoropyrimidine at a given
-       score, so printing it once per drug would just repeat it. Group drugs by
-       identical content rather than assuming they always agree: if CPIC ever
-       differentiates them, they separate back out on their own. */
-    var groups = [];
-    Object.keys(recs).sort().forEach(function(name){
-      var r = recs[name];
-      var sig = JSON.stringify([r.recommendation, r.implications,
-                                r.classification, r.comments]);
-      var g = groups.filter(function(x){ return x.sig === sig; })[0];
-      if (g){ g.drugs.push(name); } else { groups.push({sig: sig, r: r, drugs: [name]}); }
-    });
-
-    if (groups.length){
+    var entry = findRecommendation(key);
+    if (entry){
+      /* CPIC often gives the same text for several drugs at one key, so group
+         by content rather than assume they always agree: if CPIC ever
+         differentiates them they separate out on their own. */
+      var groups = [];
+      Object.keys(entry.drugs).sort().forEach(function(name){
+        var r = entry.drugs[name];
+        var sig = JSON.stringify([r.recommendation, r.implications,
+                                  r.classification, r.comments]);
+        var g = groups.filter(function(x){ return x.sig === sig; })[0];
+        if (g) g.drugs.push(name); else groups.push({sig: sig, r: r, drugs: [name]});
+      });
       h += "<section><h2>CPIC recommendation</h2>";
-      groups.forEach(function(g){
-        var r = g.r, cls = (r.classification || "").toLowerCase();
-        /* Capitalise the drug names but not the joining word, which CSS
-           text-transform cannot do. */
-        var heading = g.drugs.map(function(n, i){
+      groups.forEach(function(gr){
+        var r = gr.r, cls = (r.classification || "").toLowerCase();
+        var heading = gr.drugs.map(function(n, i){
           return i === 0 ? n.charAt(0).toUpperCase() + n.slice(1) : n;
-        }).join(" and ");
-        h += '<div class="rec"><div class="top"><span class="drug">' +
-             esc(heading) + "</span>";
+        }).join(", ");
+        h += '<div class="rec"><div class="top"><span class="drug">' + esc(heading) + "</span>";
         if (r.classification){
           h += '<span class="cls ' + (cls === "strong" ? "strong" : cls === "moderate" ?
-               "moderate" : "optional") + '">' + esc(r.classification) + " recommendation</span>";
+            "moderate" : "optional") + '">' + esc(r.classification) + " recommendation</span>";
         }
         h += "</div>";
-        if (g.drugs.length > 1){
+        if (gr.drugs.length > 1){
           h += '<p class="note" style="margin:-4px 0 10px">CPIC gives the same recommendation ' +
-               "for both drugs at this activity score.</p>";
+            "for these drugs at this genotype.</p>";
         }
         h += '<p class="body">' + esc(r.recommendation) + "</p><dl>";
-        if (r.implications){ h += "<dt>Implications</dt><dd>" + esc(r.implications) + "</dd>"; }
+        if (r.implications){
+          h += "<dt>Implications</dt>";
+          Object.keys(r.implications).sort().forEach(function(k){
+            h += "<dd>" + (k === "_" ? "" : "<b>" + esc(k) + ":</b> ") +
+              esc(r.implications[k]) + "</dd>";
+          });
+        }
         if (r.comments){ h += "<dt>CPIC comments</dt><dd>" + esc(r.comments) + "</dd>"; }
         h += "</dl></div>";
       });
-      h += '<p class="note">This guideline also covers tegafur, for which CPIC publishes no ' +
-           "activity-score recommendation table, so nothing is shown for it here.</p>";
+      if (gl.no_table.length){
+        h += '<p class="note">This guideline also covers ' + esc(gl.no_table.join(", ")) +
+          ", for which CPIC publishes no recommendation table, so nothing is shown here.</p>";
+      }
       h += "</section>";
+    } else {
+      h += '<section><div class="ev"><strong>CPIC publishes no recommendation for this ' +
+        "combination.</strong> The genotype resolved, but this guideline's table has no row " +
+        "for it.</div></section>";
     }
 
+    /* ---- derivation ---------------------------------------------------- */
     h += "<section><h2>How this was derived</h2>";
-    h += "<details><summary>The two alleles and their activity values</summary><div class=\"inner\">";
-    h += '<div class="tscroll" tabindex="0" role="region" aria-label="Allele activity values">' +
-         "<table><caption>Function and activity value are CPIC's assignments; the score is their sum." +
-         "</caption><thead><tr><th>&nbsp;</th><th>Allele</th><th>Function</th>" +
-         "<th>Activity</th><th>Evidence</th></tr></thead><tbody>";
-    h += alleleRow(a, 1) + alleleRow(b, 2);
-    h += '<tr><td colspan="3"><b>Total activity score</b></td><td><b>' + esc(score) +
-         "</b></td><td></td></tr></tbody></table></div>";
-
-    [a, b].forEach(function(x, i){
-      if (!x.variants.length) return;
-      h += "<p class=\"note\" style=\"margin:14px 0 4px\"><b>Allele " + (i + 1) +
-           " is defined by:</b></p>" +
-           '<div class="tscroll" tabindex="0" role="region" aria-label="Variants defining allele ' +
-           (i + 1) + '"><table><tbody>';
-      x.variants.forEach(function(v){
-        h += "<tr><td><code>" + esc(v.hgvs) + "</code></td><td>" + esc(v.rsid || "") +
-             "</td><td>" + esc(v.protein || "") + "</td><td>" + esc(v.genomic || "") + "</td></tr>";
-      });
+    h += "<details><summary>The alleles and what CPIC assigns them</summary><div class=\"inner\">";
+    gl.genes.forEach(function(sym){
+      var r = resolved[sym], g = D.genes[sym];
+      h += "<p class=\"note\" style=\"margin:0 0 6px\"><b>" + esc(sym) + "</b> \u2014 " +
+        esc(g.lookup === "ACTIVITY_SCORE" ? "looked up by activity score"
+                                          : "looked up by phenotype") + "</p>";
+      if (r.untested){
+        h += "<p class=\"note\">Not tested, so CPIC's &ldquo;No Result&rdquo; key is used.</p>";
+        return;
+      }
+      h += '<div class="tscroll" tabindex="0" role="region" aria-label="' + esc(sym) +
+        ' allele assignments"><table><thead><tr><th>&nbsp;</th><th>Allele</th>' +
+        "<th>Function</th>" +
+        (g.lookup === "ACTIVITY_SCORE" ? "<th>Activity</th>" : "") +
+        "<th>Evidence</th></tr></thead><tbody>" + alleleRows(sym, r);
+      if (g.lookup === "ACTIVITY_SCORE"){
+        h += '<tr><td colspan="3"><b>Total activity score</b></td><td><b>' + esc(r.score) +
+          "</b></td><td></td></tr>";
+      } else {
+        h += '<tr><td colspan="2"><b>Diplotype &rarr; phenotype</b></td><td colspan="2"><b>' +
+          esc(r.phenotype) + "</b></td></tr>";
+      }
       h += "</tbody></table></div>";
+      r.alleles.forEach(function(a, i){
+        if (!a.variants.length) return;
+        h += "<p class=\"note\" style=\"margin:12px 0 4px\">Allele " + (i + 1) +
+          " is defined by:</p>" +
+          '<div class="tscroll" tabindex="0" role="region" aria-label="Variants defining ' +
+          esc(sym) + " allele " + (i + 1) + '"><table><tbody>';
+        a.variants.forEach(function(v){
+          h += "<tr><td><code>" + esc(v.hgvs) + "</code></td><td>" + esc(v.rsid || "") +
+            "</td><td>" + esc(v.protein || "") + "</td><td>" + esc(v.genomic || "") +
+            "</td></tr>";
+        });
+        h += "</tbody></table></div>";
+      });
     });
     h += "</div></details>";
 
-    h += "<details><summary>How the score becomes a phenotype</summary><div class=\"inner\">";
-    h += '<div class="tscroll" tabindex="0" role="region" aria-label="Activity score to phenotype">' +
-         "<table><caption>CPIC's published mapping for DPYD. Lookup is by activity score, " +
-         "not by phenotype name.</caption><thead><tr><th>Activity score</th><th>Phenotype</th>" +
-         "</tr></thead><tbody>";
-    Object.keys(D.phenotypes).sort().forEach(function(k){
-      h += "<tr" + (k === score ? ' style="background:var(--line2)"' : "") + "><td><code>" +
-           esc(k) + "</code>" + (k === score ? " \u2190" : "") + "</td><td>" +
-           esc(D.phenotypes[k].phenotype) + "</td></tr>";
-    });
-    h += "</tbody></table></div>";
-    if (ph && ph.consultation){
-      h += "<p class=\"note\" style=\"margin:14px 0 0\"><b>CPIC's consultation text for this " +
-           "result:</b></p><p>" + esc(ph.consultation) + "</p>";
-    }
-    h += "</div></details>";
-
-    h += "<details><summary>Every DPYD allele CPIC has graded</summary><div class=\"inner\">";
-    h += '<div class="tscroll" tabindex="0" role="region" aria-label="All graded DPYD alleles">' +
-         "<table><caption>" + A.length + " alleles. Evidence is CPIC's grade for the function " +
-         "assignment, not for the recommendation.</caption><thead><tr><th>Allele</th>" +
-         "<th>Function</th><th>Activity</th><th>Evidence</th><th>rsID</th></tr></thead><tbody>";
-    A.forEach(function(x){
-      h += "<tr><td><code>" + esc(x.name) + "</code></td><td><span class=\"fn " +
-           fnClass(x.function) + "\">" + esc(x.function) + "</span></td><td>" +
-           esc(x.activity) + "</td><td>" + esc(x.strength || "\u2014") + "</td><td>" +
-           esc(x.ids || "\u2014") + "</td></tr>";
+    h += "<details><summary>The lookup key, and what CPIC keys on</summary><div class=\"inner\">";
+    h += "<p>CPIC keys this guideline's recommendations on " +
+      esc(gl.genes.join(" and ")) + ". The key for this genotype is:</p>";
+    h += "<p><code>" + esc(JSON.stringify(key)) + "</code></p>";
+    h += '<div class="tscroll" tabindex="0" role="region" aria-label="All lookup keys">' +
+      "<table><caption>Every key this guideline publishes, " +
+      esc((D.recommendations[state.gid] || []).length) + " in all.</caption><thead><tr>" +
+      gl.genes.map(function(s){ return "<th>" + esc(s) + "</th>"; }).join("") +
+      "</tr></thead><tbody>";
+    (D.recommendations[state.gid] || []).forEach(function(e){
+      var hit = gl.genes.every(function(s){ return e.key[s] === key[s]; });
+      h += "<tr" + (hit ? ' style="background:var(--line2)"' : "") + ">" +
+        gl.genes.map(function(s){ return "<td>" + esc(e.key[s]) + "</td>"; }).join("") +
+        "</tr>";
     });
     h += "</tbody></table></div></div></details>";
+
+    gl.genes.forEach(function(sym){
+      var g = D.genes[sym];
+      h += "<details><summary>Every " + esc(sym) + " allele CPIC has graded</summary>" +
+        '<div class="inner"><div class="tscroll" tabindex="0" role="region" aria-label="All ' +
+        esc(sym) + ' alleles"><table><caption>' + esc(g.alleles.length) +
+        " alleles. Evidence is CPIC's grade for the function assignment, not for the " +
+        "recommendation.</caption><thead><tr><th>Allele</th><th>Function</th>" +
+        (g.lookup === "ACTIVITY_SCORE" ? "<th>Activity</th>" : "") +
+        "<th>Evidence</th><th>rsID</th></tr></thead><tbody>";
+      g.alleles.forEach(function(a){
+        h += "<tr><td><code>" + esc(a.name) + "</code></td><td><span class=\"fn " +
+          fnClass(a.function) + "\">" + esc(a.function) + "</span></td>" +
+          (g.lookup === "ACTIVITY_SCORE" ? "<td>" + esc(a.activity) + "</td>" : "") +
+          "<td>" + esc(a.strength || "\u2014") + "</td><td>" + esc(a.ids || "\u2014") +
+          "</td></tr>";
+      });
+      h += "</tbody></table></div></div></details>";
+    });
     h += "</section>";
 
     out.innerHTML = h;
+    renderSource();
   }
 
-  /* Source footer */
-  (function(){
-    var m = D.meta, h = "";
-    h += "<p>Every value on this page comes from <b>" + esc(m.source) + "</b>, guideline &ldquo;" +
-         esc(m.guideline) + "&rdquo; (version " + esc(m.guideline_version) +
-         "). Nothing is inferred or edited.</p>";
-    h += "<ul>";
-    h += "<li>Guideline: <a href=\"" + esc(m.guideline_url) + "\">" + esc(m.guideline_url) +
-         "</a></li>";
-    m.publications.forEach(function(p){
+  /* ---- source footer ---------------------------------------------------- */
+  function renderSource(){
+    var gl = D.guidelines[state.gid], m = D.meta, h = "";
+    h += "<p>Every value on this page comes from <b>" + esc(m.source) +
+      "</b>, guideline &ldquo;" + esc(gl.name) + "&rdquo; (version " + esc(gl.version) +
+      "). Nothing is inferred or edited.</p><ul>";
+    h += '<li>Guideline: <a href="' + esc(gl.url) + '">' + esc(gl.url) + "</a></li>";
+    gl.publications.forEach(function(p){
       h += "<li>" + esc(p.title) + " <i>" + esc(p.journal) + "</i> " + esc(p.year) +
-           ". PMID <a href=\"https://pubmed.ncbi.nlm.nih.gov/" + esc(p.pmid) + "/\">" +
-           esc(p.pmid) + "</a>" + (p.doi ? ", doi:" + esc(p.doi) : "") + "</li>";
+        '. PMID <a href="https://pubmed.ncbi.nlm.nih.gov/' + esc(p.pmid) + '/">' +
+        esc(p.pmid) + "</a>" + (p.doi ? ", doi:" + esc(p.doi) : "") + "</li>";
     });
     h += "</ul>";
     document.getElementById("src").innerHTML = h;
     document.getElementById("built").textContent =
       "Allele and recommendation tables retrieved from the CPIC API on " + m.fetched +
-      " and bundled into this page. The page makes no network requests: check your browser's " +
-      "network panel, or load it with the network switched off.";
-  }());
+      " and bundled into this page. The page makes no network requests: check your " +
+      "browser's network panel, or load it with the network switched off.";
+  }
+
+  buildGenotype();
+  renderSource();
 }());
 </script>
 </body>

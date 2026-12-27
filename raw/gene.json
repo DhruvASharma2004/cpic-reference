@@ -1,0 +1,3 @@
+[{"symbol":"NUDT15","lookupmethod":"PHENOTYPE","chr":"chr13","genesequenceid":"NG_047021.1","proteinsequenceid":"NP_060753.1","mrnasequenceid":"NM_001042351.2","hgncid":"HGNC:23063","ensemblid":"ENSG00000136159"}, 
+ {"symbol":"TPMT","lookupmethod":"PHENOTYPE","chr":"chr6","genesequenceid":"NG_012137.3","proteinsequenceid":"NP_000358.1","mrnasequenceid":"NM_000540.2","hgncid":"HGNC:12014","ensemblid":"ENSG00000137364"}, 
+ {"symbol":"DPYD","lookupmethod":"ACTIVITY_SCORE","chr":"chr1","genesequenceid":"NG_008807.2","proteinsequenceid":"NP_000101.2","mrnasequenceid":"NM_000110.4","hgncid":"HGNC:3012","ensemblid":"ENSG00000188641"}]

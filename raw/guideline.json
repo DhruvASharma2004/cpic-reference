@@ -1,1 +1,2 @@
-[{"id":100419,"version":74,"name":"DPYD and Fluoropyrimidines","url":"https://www.clinpgx.org/guideline/PA166251462","genes":["DPYD"],"notesonusage":null,"clinpgxid":"PA166251462"}]
+[{"id":100419,"version":74,"name":"DPYD and Fluoropyrimidines","url":"https://www.clinpgx.org/guideline/PA166251462","genes":["DPYD"],"notesonusage":null,"clinpgxid":"PA166251462"}, 
+ {"id":100428,"version":73,"name":"TPMT, NUDT15 and Thiopurines","url":"https://www.clinpgx.org/guideline/PA166251442","genes":["NUDT15","TPMT"],"notesonusage":null,"clinpgxid":"PA166251442"}]
