@@ -270,7 +270,7 @@ def main():
             return Math.round(e.getBoundingClientRect().width
                               - r.getBoundingClientRect().width);
         }""")
-        check("page title has >=30px of slack at 360px", slack >= 30, f"{slack}px")
+        check("page title has >=35px of slack at 360px", slack >= 35, f"{slack}px")
 
         def overflow():
             return page.evaluate("() => document.documentElement.scrollWidth "
