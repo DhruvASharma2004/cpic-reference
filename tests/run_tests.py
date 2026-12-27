@@ -260,9 +260,40 @@ def main():
         check("allele 1 field is above the fold on a 360x640 phone",
               box and box["y"] + box["height"] <= 640,
               f"bottom at {box['y'] + box['height']:.0f}px" if box else "no box")
-        over = page.evaluate(
-            "() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
-        check("no horizontal scroll at 360px", over <= 0, f"{over}px overflow")
+
+        # Fonts differ between machines, so the heading needs real slack rather
+        # than a fit that the next fallback font eats. CI caught a 4px overflow
+        # that passed locally with 13px to spare.
+        slack = page.evaluate("""() => {
+            const e = document.querySelector('h1');
+            const r = document.createRange(); r.selectNodeContents(e);
+            return Math.round(e.getBoundingClientRect().width
+                              - r.getBoundingClientRect().width);
+        }""")
+        check("page title has >=30px of slack at 360px", slack >= 30, f"{slack}px")
+
+        def overflow():
+            return page.evaluate("() => document.documentElement.scrollWidth "
+                                 "- document.documentElement.clientWidth")
+
+        for w in (320, 360, 390):
+            page.set_viewport_size({"width": w, "height": 700})
+            page.goto(url, wait_until="networkidle")
+            check(f"no horizontal scroll at {w}px, empty", overflow() <= 0,
+                  f"{overflow()}px overflow")
+
+            # The state that actually overflowed: a long allele name, a result
+            # rendered, and every derivation table expanded.
+            pick(1, "c.1129-5923C>G, c.1236G>A (HapB3)",
+                 "c.1129-5923C>G, c.1236G>A (HapB3)")
+            pick(2, "c.295_298delTCAT (*7)", "c.295_298delTCAT (*7)")
+            page.wait_for_timeout(120)
+            summaries = page.locator("#out details summary")
+            for i in range(summaries.count()):
+                summaries.nth(i).click()
+            page.wait_for_timeout(200)
+            check(f"no horizontal scroll at {w}px, all panels open",
+                  overflow() <= 0, f"{overflow()}px overflow")
 
         check("no external requests across the whole run", not requests_seen,
               ", ".join(requests_seen[:3]))
