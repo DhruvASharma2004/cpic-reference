@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src __SCRIPT_HASHES__; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
+<title>DPYD Fluoropyrimidine Reference</title>
+<style>
+:root{
+  /* ink3 is 4.85:1 on --bg and 5.02:1 on --card; anything lighter fails WCAG AA */
+  --ink:#16181d; --ink2:#4a4f5a; --ink3:#696F80; --line:#e3e5ea; --line2:#eef0f3;
+  --bg:#fbfbfc; --card:#fff; --accent:#1f5f8b;
+  --no:#a8301f; --no-bg:#fdf1ef; --dec:#9a6212; --dec-bg:#fdf6e9;
+  --norm:#1f6b4a; --norm-bg:#eef7f1;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 0 64px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+h1{font-size:25px;line-height:1.2;margin:0 0 6px;letter-spacing:-.015em}
+h2{font-size:15px;margin:0 0 12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);font-weight:650}
+h3{font-size:16px;margin:0 0 4px}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--line2);
+  padding:1px 5px;border-radius:4px}
+
+header{border-bottom:1px solid var(--line);background:var(--card);padding:26px 0 22px;margin-bottom:28px}
+header .sub{color:var(--ink2);margin:0;font-size:15px;max-width:60ch}
+.gene{font-weight:700}
+
+.band{background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:6px;padding:13px 15px;margin:0 0 26px;font-size:14px;color:var(--ink2)}
+.band strong{color:var(--ink)}
+
+section{margin:0 0 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+
+.pickers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.pickers{grid-template-columns:1fr}}
+.pick label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin:0 0 5px}
+.pick input{width:100%;padding:10px 12px;font:15px/1.4 inherit;border:1px solid #c9ccd4;
+  border-radius:7px;background:#fff;color:var(--ink)}
+.pick input::placeholder{color:#9aa0ad}
+.hits{list-style:none;margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:7px;
+  background:#fff;max-height:210px;overflow:auto}
+.hits:empty{display:none;border:0}
+.hits li{border-bottom:1px solid var(--line2)}
+.hits li:last-child{border-bottom:0}
+.hits button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 11px;
+  font:inherit;color:inherit;cursor:pointer}
+.hits button:hover{background:var(--line2)}
+.hits .n{font-weight:600;font-size:14px}
+.hits .m{font-size:12.5px;color:var(--ink3)}
+.chosen{margin:7px 0 0;font-size:13.5px;color:var(--ink2)}
+.chosen b{color:var(--ink)}
+
+.fn{display:inline-block;font-size:12px;font-weight:650;padding:2px 8px;border-radius:999px;
+  letter-spacing:.02em;white-space:nowrap}
+.fn.no{color:var(--no);background:var(--no-bg)}
+.fn.dec{color:var(--dec);background:var(--dec-bg)}
+.fn.norm{color:var(--norm);background:var(--norm-bg)}
+
+.score{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;margin:0 0 4px}
+.score .v{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.score .ph{font-size:19px;font-weight:650}
+.sum{font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink2);margin:0}
+
+.rec{border:1px solid var(--line);border-radius:9px;padding:15px 16px;margin:0 0 12px;background:#fff}
+.rec:last-child{margin-bottom:0}
+.rec .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 9px}
+.rec .drug{font-size:17px;font-weight:650}
+.cls{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:2px 8px;border-radius:4px;border:1px solid}
+.cls.strong{color:#1f5f8b;border-color:#bcd4e4;background:#f0f6fa}
+.cls.moderate{color:#9a6212;border-color:#e8d4ae;background:var(--dec-bg)}
+.cls.optional{color:var(--ink3);border-color:var(--line);background:var(--line2)}
+.rec .body{margin:0 0 10px}
+.rec dl{margin:0;font-size:14px}
+.rec dt{font-weight:650;color:var(--ink2);margin:10px 0 2px;font-size:12.5px;
+  letter-spacing:.04em;text-transform:uppercase}
+.rec dd{margin:0;color:var(--ink2)}
+
+details{border:1px solid var(--line);border-radius:9px;background:#fff;margin:0 0 12px}
+details[open]{background:#fff}
+summary{cursor:pointer;padding:13px 16px;font-weight:600;font-size:15px;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:19px;color:var(--ink3);line-height:1}
+details[open] summary::after{content:"\2212"}
+.inner{padding:0 16px 16px;border-top:1px solid var(--line2);margin-top:-1px;padding-top:14px}
+
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+caption{text-align:left;font-size:13px;color:var(--ink3);padding:0 0 7px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);font-weight:650}
+tr:last-child td{border-bottom:0}
+
+.ev{border:1px solid #e8d4ae;background:var(--dec-bg);border-radius:8px;padding:12px 14px;
+  margin:0 0 14px;font-size:14px;color:#6d4a10}
+.ev strong{color:#52370b}
+.ev ul{margin:7px 0 0;padding-left:19px}
+
+.note{font-size:13.5px;color:var(--ink3)}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;font-size:13.5px;color:var(--ink2)}
+footer h2{margin-bottom:9px}
+footer ul{margin:0 0 12px;padding-left:19px}
+footer li{margin:0 0 5px}
+.vis-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1><span class="gene">DPYD</span> &amp; fluoropyrimidines</h1>
+    <p class="sub">Look up the published CPIC prescribing guideline for a DPYD genotype, with the
+    evidence behind it and a link to the source.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <p class="band"><strong>This is a reference tool, not a dosing calculator.</strong> It reports what
+  the CPIC guideline says for a genotype and shows how that was derived, so a clinician can check the
+  basis and decide. It does not compute a dose for a patient, and it is not a medical device.
+  Everything runs in this page &mdash; no genotype or patient information is sent anywhere.</p>
+
+  <section>
+    <h2>Genotype</h2>
+    <div class="card">
+      <div class="pickers">
+        <div class="pick">
+          <label for="a1">Allele 1</label>
+          <input id="a1" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="c.1905+1G&gt;A, rs3918290, *2A&hellip;"
+                 aria-describedby="a1h" role="combobox" aria-expanded="false" aria-controls="h1">
+          <ul class="hits" id="h1" role="listbox" aria-label="Matches for allele 1"></ul>
+          <p class="chosen" id="a1h"></p>
+        </div>
+        <div class="pick">
+          <label for="a2">Allele 2</label>
+          <input id="a2" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="Reference, c.2846A&gt;T, HapB3&hellip;"
+                 aria-describedby="a2h" role="combobox" aria-expanded="false" aria-controls="h2">
+          <ul class="hits" id="h2" role="listbox" aria-label="Matches for allele 2"></ul>
+          <p class="chosen" id="a2h"></p>
+        </div>
+      </div>
+      <p class="note" style="margin:14px 0 0">Search by HGVS name, rsID, protein change or the
+      traditional star name. A result only appears once both alleles are chosen.</p>
+    </div>
+  </section>
+
+  <div id="out" aria-live="polite"></div>
+
+  <footer>
+    <h2>Source</h2>
+    <div id="src"></div>
+    <p class="note" id="built"></p>
+  </footer>
+
+</div>
+
+<script>
+/* global DATA */
+(function(){
+  "use strict";
+  var D = DATA, A = D.alleles;
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function fnClass(f){
+    return f === "No function" ? "no" : f === "Decreased function" ? "dec" : "norm";
+  }
+  function norm(s){ return String(s).toLowerCase().replace(/\s+/g, ""); }
+
+  /* Search haystack: every identifier CPIC gives for the allele. */
+  A.forEach(function(a){
+    var bits = [a.name, a.hgvs, a.alias, a.function];
+    a.variants.forEach(function(v){ bits.push(v.hgvs, v.rsid, v.protein, v.genomic); });
+    a.hay = norm(bits.filter(Boolean).join(" "));
+    a.ids = a.variants.map(function(v){ return v.rsid; }).filter(Boolean).join(", ");
+  });
+
+  var picked = [null, null];
+
+  function search(q){
+    var n = norm(q);
+    if (!n) return [];
+    var starts = [], has = [];
+    A.forEach(function(a){
+      var i = a.hay.indexOf(n);
+      if (i === 0) starts.push(a); else if (i > 0) has.push(a);
+    });
+    return starts.concat(has).slice(0, 40);
+  }
+
+  function meta(a){
+    var m = [a.function];
+    if (a.ids) m.push(a.ids);
+    if (a.alias && a.alias !== a.name) m.push(a.alias);
+    return m.join(" \u00b7 ");
+  }
+
+  function wire(idx){
+    var input = document.getElementById("a" + (idx + 1));
+    var list  = document.getElementById("h" + (idx + 1));
+    var note  = document.getElementById("a" + (idx + 1) + "h");
+    var blurTimer = null;
+
+    function close(){ list.innerHTML = ""; input.setAttribute("aria-expanded", "false"); }
+
+    /* A pending close from a previous blur must never wipe a list the user has
+       just reopened by typing. */
+    function cancelPendingClose(){
+      if (blurTimer !== null){ clearTimeout(blurTimer); blurTimer = null; }
+    }
+
+    function choose(a){
+      cancelPendingClose();
+      picked[idx] = a;
+      input.value = a.name;
+      note.innerHTML = "<b>" + esc(a.function) + "</b> \u00b7 activity value " +
+        esc(a.activity) + (a.ids ? " \u00b7 " + esc(a.ids) : "");
+      close();
+      render();
+    }
+
+    input.addEventListener("input", function(){
+      cancelPendingClose();
+      picked[idx] = null;
+      note.textContent = "";
+      render();
+      var hits = search(input.value);
+      if (!hits.length){ close(); return; }
+      list.innerHTML = hits.map(function(a, i){
+        return '<li role="option" aria-selected="false"><button type="button" data-i="' + i +
+          '"><span class="n">' + esc(a.name) + '</span><br><span class="m">' +
+          esc(meta(a)) + "</span></button></li>";
+      }).join("");
+      input.setAttribute("aria-expanded", "true");
+      Array.prototype.forEach.call(list.querySelectorAll("button"), function(b){
+        b.addEventListener("click", function(){ choose(hits[+b.dataset.i]); input.focus(); });
+      });
+    });
+
+    input.addEventListener("keydown", function(e){
+      if (e.key === "Escape"){ close(); return; }
+      if (e.key === "Enter"){
+        var first = list.querySelector("button");
+        if (first){ e.preventDefault(); first.click(); }
+      }
+    });
+
+    /* Delayed so a click on an option lands before the list disappears. */
+    input.addEventListener("blur", function(){
+      cancelPendingClose();
+      blurTimer = setTimeout(function(){ blurTimer = null; close(); }, 150);
+    });
+    input.addEventListener("focus", cancelPendingClose);
+  }
+
+  wire(0); wire(1);
+
+  function alleleRow(a, n){
+    return "<tr><th scope=\"row\">Allele " + n + "</th><td><code>" + esc(a.name) + "</code></td>" +
+      "<td><span class=\"fn " + fnClass(a.function) + "\">" + esc(a.function) + "</span></td>" +
+      "<td>" + esc(a.activity) + "</td>" +
+      "<td>" + esc(a.strength || "not graded") + "</td></tr>";
+  }
+
+  function render(){
+    var out = document.getElementById("out");
+    var a = picked[0], b = picked[1];
+    if (!a || !b){ out.innerHTML = ""; return; }
+
+    var score = (parseFloat(a.activity) + parseFloat(b.activity)).toFixed(1);
+    var ph = D.phenotypes[score];
+    var recs = D.recommendations[score] || {};
+    var h = "";
+
+    h += '<section><h2>Result</h2><div class="card">';
+    h += '<div class="score"><span class="v">' + esc(score) + '</span>' +
+         '<span class="ph">' + esc(ph ? ph.phenotype : "no CPIC phenotype for this score") +
+         '</span></div>';
+    h += '<p class="sum">' + esc(a.activity) + " + " + esc(b.activity) + " = " + esc(score) +
+         "  \u2192  activity score</p>";
+    if (ph && ph.priority){
+      h += '<p class="note" style="margin:8px 0 0">EHR priority as assigned by CPIC: <b>' +
+           esc(ph.priority) + "</b></p>";
+    }
+    h += "</div></section>";
+
+    /* Evidence caveats come before the recommendation, not after it. */
+    var weak = [a, b].filter(function(x){
+      return x.name !== "Reference" && x.strength && x.strength !== "Strong";
+    });
+    if (weak.length){
+      h += '<div class="ev"><strong>Check the evidence behind this genotype.</strong> CPIC grades how ' +
+           "much evidence supports each allele's function assignment. Here:<ul>";
+      weak.forEach(function(x){
+        h += "<li><code>" + esc(x.name) + "</code> \u2014 <b>" + esc(x.strength) +
+             "</b> evidence for &ldquo;" + esc(x.function) + "&rdquo;</li>";
+      });
+      h += "</ul></div>";
+    }
+
+    /* CPIC currently gives the same text for every fluoropyrimidine at a given
+       score, so printing it once per drug would just repeat it. Group drugs by
+       identical content rather than assuming they always agree: if CPIC ever
+       differentiates them, they separate back out on their own. */
+    var groups = [];
+    Object.keys(recs).sort().forEach(function(name){
+      var r = recs[name];
+      var sig = JSON.stringify([r.recommendation, r.implications,
+                                r.classification, r.comments]);
+      var g = groups.filter(function(x){ return x.sig === sig; })[0];
+      if (g){ g.drugs.push(name); } else { groups.push({sig: sig, r: r, drugs: [name]}); }
+    });
+
+    if (groups.length){
+      h += "<section><h2>CPIC recommendation</h2>";
+      groups.forEach(function(g){
+        var r = g.r, cls = (r.classification || "").toLowerCase();
+        /* Capitalise the drug names but not the joining word, which CSS
+           text-transform cannot do. */
+        var heading = g.drugs.map(function(n, i){
+          return i === 0 ? n.charAt(0).toUpperCase() + n.slice(1) : n;
+        }).join(" and ");
+        h += '<div class="rec"><div class="top"><span class="drug">' +
+             esc(heading) + "</span>";
+        if (r.classification){
+          h += '<span class="cls ' + (cls === "strong" ? "strong" : cls === "moderate" ?
+               "moderate" : "optional") + '">' + esc(r.classification) + " recommendation</span>";
+        }
+        h += "</div>";
+        if (g.drugs.length > 1){
+          h += '<p class="note" style="margin:-4px 0 10px">CPIC gives the same recommendation ' +
+               "for both drugs at this activity score.</p>";
+        }
+        h += '<p class="body">' + esc(r.recommendation) + "</p><dl>";
+        if (r.implications){ h += "<dt>Implications</dt><dd>" + esc(r.implications) + "</dd>"; }
+        if (r.comments){ h += "<dt>CPIC comments</dt><dd>" + esc(r.comments) + "</dd>"; }
+        h += "</dl></div>";
+      });
+      h += '<p class="note">This guideline also covers tegafur, for which CPIC publishes no ' +
+           "activity-score recommendation table, so nothing is shown for it here.</p>";
+      h += "</section>";
+    }
+
+    h += "<section><h2>How this was derived</h2>";
+    h += "<details><summary>The two alleles and their activity values</summary><div class=\"inner\">";
+    h += "<table><caption>Function and activity value are CPIC's assignments; the score is their sum." +
+         "</caption><thead><tr><th>&nbsp;</th><th>Allele</th><th>Function</th>" +
+         "<th>Activity</th><th>Evidence</th></tr></thead><tbody>";
+    h += alleleRow(a, 1) + alleleRow(b, 2);
+    h += '<tr><td colspan="3"><b>Total activity score</b></td><td><b>' + esc(score) +
+         "</b></td><td></td></tr></tbody></table>";
+
+    [a, b].forEach(function(x, i){
+      if (!x.variants.length) return;
+      h += "<p class=\"note\" style=\"margin:14px 0 4px\"><b>Allele " + (i + 1) +
+           " is defined by:</b></p><table><tbody>";
+      x.variants.forEach(function(v){
+        h += "<tr><td><code>" + esc(v.hgvs) + "</code></td><td>" + esc(v.rsid || "") +
+             "</td><td>" + esc(v.protein || "") + "</td><td>" + esc(v.genomic || "") + "</td></tr>";
+      });
+      h += "</tbody></table>";
+    });
+    h += "</div></details>";
+
+    h += "<details><summary>How the score becomes a phenotype</summary><div class=\"inner\">";
+    h += "<table><caption>CPIC's published mapping for DPYD. Lookup is by activity score, " +
+         "not by phenotype name.</caption><thead><tr><th>Activity score</th><th>Phenotype</th>" +
+         "</tr></thead><tbody>";
+    Object.keys(D.phenotypes).sort().forEach(function(k){
+      h += "<tr" + (k === score ? ' style="background:var(--line2)"' : "") + "><td><code>" +
+           esc(k) + "</code>" + (k === score ? " \u2190" : "") + "</td><td>" +
+           esc(D.phenotypes[k].phenotype) + "</td></tr>";
+    });
+    h += "</tbody></table>";
+    if (ph && ph.consultation){
+      h += "<p class=\"note\" style=\"margin:14px 0 0\"><b>CPIC's consultation text for this " +
+           "result:</b></p><p>" + esc(ph.consultation) + "</p>";
+    }
+    h += "</div></details>";
+
+    h += "<details><summary>Every DPYD allele CPIC has graded</summary><div class=\"inner\">";
+    h += "<table><caption>" + A.length + " alleles. Evidence is CPIC's grade for the function " +
+         "assignment, not for the recommendation.</caption><thead><tr><th>Allele</th>" +
+         "<th>Function</th><th>Activity</th><th>Evidence</th><th>rsID</th></tr></thead><tbody>";
+    A.forEach(function(x){
+      h += "<tr><td><code>" + esc(x.name) + "</code></td><td><span class=\"fn " +
+           fnClass(x.function) + "\">" + esc(x.function) + "</span></td><td>" +
+           esc(x.activity) + "</td><td>" + esc(x.strength || "\u2014") + "</td><td>" +
+           esc(x.ids || "\u2014") + "</td></tr>";
+    });
+    h += "</tbody></table></div></details>";
+    h += "</section>";
+
+    out.innerHTML = h;
+  }
+
+  /* Source footer */
+  (function(){
+    var m = D.meta, h = "";
+    h += "<p>Every value on this page comes from <b>" + esc(m.source) + "</b>, guideline &ldquo;" +
+         esc(m.guideline) + "&rdquo; (version " + esc(m.guideline_version) +
+         "). Nothing is inferred or edited.</p>";
+    h += "<ul>";
+    h += "<li>Guideline: <a href=\"" + esc(m.guideline_url) + "\">" + esc(m.guideline_url) +
+         "</a></li>";
+    m.publications.forEach(function(p){
+      h += "<li>" + esc(p.title) + " <i>" + esc(p.journal) + "</i> " + esc(p.year) +
+           ". PMID <a href=\"https://pubmed.ncbi.nlm.nih.gov/" + esc(p.pmid) + "/\">" +
+           esc(p.pmid) + "</a>" + (p.doi ? ", doi:" + esc(p.doi) : "") + "</li>";
+    });
+    h += "</ul>";
+    document.getElementById("src").innerHTML = h;
+    document.getElementById("built").textContent =
+      "Allele and recommendation tables retrieved from the CPIC API on " + m.fetched +
+      " and bundled into this page. The page makes no network requests: check your browser's " +
+      "network panel, or load it with the network switched off.";
+  }());
+}());
+</script>
+</body>
+</html>

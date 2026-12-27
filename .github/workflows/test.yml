@@ -1,0 +1,39 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright and axe-core
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          npm install axe-core --no-save --prefix /tmp
+
+      - name: Rebuild from the CPIC snapshot
+        # The committed index.html must be exactly what the committed data and
+        # template produce, so a hand-edit to the built file fails the run.
+        run: |
+          python build_bundle.py
+          cp index.html /tmp/index.committed.html
+          python assemble.py
+          diff -q /tmp/index.committed.html index.html \
+            || { echo "::error::index.html is not what build_bundle.py + assemble.py produce"; exit 1; }
+
+      - name: Verify against every CPIC diplotype
+        run: python verify_data.py
+
+      - name: Browser tests
+        run: python tests/run_tests.py
